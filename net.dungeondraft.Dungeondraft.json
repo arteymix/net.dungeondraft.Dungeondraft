@@ -1,0 +1,59 @@
+{
+    "id": "net.dungeondraft.Dungeondraft",
+    "runtime": "org.freedesktop.Platform",
+    "runtime-version": "25.08",
+    "sdk": "org.freedesktop.Sdk",
+    "rename-desktop-file": "Dungeondraft.desktop",
+    "command": "dungeondraft",
+    "finish-args": [
+        "--socket=x11",
+        "--socket=pulseaudio",
+        "--device=dri",
+        "--share=ipc",
+        "--share=network"
+    ],
+    "modules": [
+        {
+            "name": "mit-krb5",
+            "buildsystem": "autotools",
+            "sources": [
+                {
+                    "type": "archive",
+                    "url": "https://kerberos.org/dist/krb5/1.22/krb5-1.22.2.tar.gz",
+                    "sha512": "3237cacfb2019285107991a3211e0d74944c605942ab38a8b4b372703b8f02f5779fa2de80c4e201bd59703d557f37ac346bdc5ea14b986b0a0db23eb422fc6f"
+                }
+            ],
+            "subdir": "src"
+        },
+        {
+            "name": "dungeondraft",
+            "buildsystem": "simple",
+            "sources": [
+                {
+                    "type": "archive",
+                    "path": "Dungeondraft-1.2.0.1-Linux64.zip",
+                    "sha512": "f92fcabdfff12759670625058469c99366a9bff8f78ea4f31cc60d7794e1dcfc821c82db2778869f4dccfae1f267094ad3a210d805e6acbe27bfbf806b084c50",
+                    "strip-components": 0
+                },
+                {
+                    "type": "file",
+                    "path": "net.dungeondraft.Dungeondraft.appdata.xml"
+                },
+                {
+                    "type": "file",
+                    "path": "net.dungeondraft.Dungeondraft.mime.xml"
+                }
+            ],
+            "build-commands": [
+                "mkdir -p /app/{bin,share/appdata,share/dungeondraft}",
+                "cp -R . /app/share/dungeondraft",
+                "chmod +x /app/share/dungeondraft/Dungeondraft.x86_64",
+                "ln -s /app/share/dungeondraft/Dungeondraft.x86_64 /app/bin/dungeondraft",
+                "desktop-file-install --set-key Exec --set-value 'dungeondraft %f' --set-icon ${FLATPAK_ID} --set-key MimeType --set-value 'application/vnd.dungeondraft.map;' --remove-key Path --set-key Version --set-value 1.5 --dir /app/share/applications Dungeondraft.desktop",
+                "install -Dm644 ${FLATPAK_ID}.appdata.xml /app/share/appdata/${FLATPAK_ID}.appdata.xml",
+                "install -Dm644 Dungeondraft.png /app/share/icons/hicolor/128x128/apps/${FLATPAK_ID}.png",
+                "install -Dm644 net.dungeondraft.Dungeondraft.mime.xml /app/share/mime/packages/${FLATPAK_ID}.xml"
+            ]
+        }
+    ]
+}
