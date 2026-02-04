@@ -4,17 +4,24 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>LicenseRef-proprietary</project_license>
   <name>Dungeondraft</name>
-  <summary>Intuitive yet powerful fantasy map creation tool</summary>
+  <summary>Easy-to-use encounter mapping tool for table-top RPG and D&amp;D</summary>
   <description>
-      <p>Generate realistic landmasses of different types</p>
-      <p>Brush landmasses with automatically beautified coastlines</p>
-      <p>Draw rivers and roads that look artistic with a few clicks</p>
-      <p>Paint groups of tree and mountain symbols painlessly</p>
-      <p>Artistically curated default map themes</p>
-      <p>Create aesthetic labels using presets</p>
-      <p>Map dimensions anywhere from 512 pixels to 8192 pixels</p>
-      <p>DRM-free software and royalty-free user-made content</p>
-      <p>Surface Pro 4, Wacom and digital pen support</p>
+      <p>Dungeondraft is an easy-to-use and featureful encounter mapping tool for your table-top RPG and D&amp;D needs.</p>
+      <ul>
+          <li>Unintimidating UI</li>
+          <li>Clean, appealing art style</li>
+          <li>Intuitive tools and fast workflow</li>
+          <li>Smart tiling system</li>
+          <li>Smart object scattering</li>
+          <li>Paint landscape</li>
+          <li>Built-in lighting system</li>
+          <li>Built-in dungeon and cave generator</li>
+          <li>No internet required to use, DRM-free</li>
+          <li>No subscriptions</li>
+          <li>No additional commercial licensing</li>
+          <li>Tag system for objects</li>
+          <li>Printer-friendly export filter</li>
+      </ul>
   </description>
   <categories>
     <category>Graphics</category>
